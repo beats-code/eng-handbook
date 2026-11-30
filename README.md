@@ -1,7 +1,7 @@
-# Engineering Handbook de {{NOMBRE_EMPRESA}}
+# Engineering Handbook de {{COMPANY_NAME}}
 
 > **Propósito:** cómo trabajamos en ingeniería: proceso, estándares y límites para código asistido por IA.
-> **Aplica a:** todo el equipo de ingeniería de {{NOMBRE_EMPRESA}} y a los agentes de IA que revisan o generan código.
+> **Aplica a:** todo el equipo de ingeniería de {{COMPANY_NAME}} y a los agentes de IA que revisan o generan código.
 > **Tipo:** agnóstico.
 
 ## Qué hay aquí
@@ -16,7 +16,7 @@
 | `adr/` | Cómo registrar decisiones de arquitectura. | Agnóstico |
 | `templates/` | Estructura y convenciones para scaffolds por stack. | Plantilla |
 
-Lo específico de {{NOMBRE_EMPRESA}} (arquitectura, dominio, decisiones) no vive en estas carpetas: va en ADRs y en los estándares de cada stack.
+Lo específico de {{COMPANY_NAME}} (arquitectura, dominio, decisiones) no vive en estas carpetas: va en ADRs y en los estándares de cada stack.
 
 ## Cómo leer una regla
 
@@ -26,7 +26,7 @@ Cada regla tiene esta forma, y así se cita:
 PR-03 · DEBE
 Enlaza el ticket en la descripción del PR.
 Por qué: sin ticket nadie sabe qué problema resuelve el cambio.
-✅ "Cierra {{HERRAMIENTA_TICKETS}}-123"   ❌ "arreglos varios"
+✅ "Cierra {{TICKET_TRACKER}}-123"   ❌ "arreglos varios"
 ```
 
 - **DEBE**: obligatorio. Saltarla bloquea el merge, salvo excepción escrita en el PR.
@@ -38,15 +38,15 @@ El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su
 ## Cómo adoptarlo (1-2 días)
 
 1. Clona el repo y abre `PLACEHOLDERS.md`.
-2. Resuelve los `{{VALOR}}` con buscar/reemplazar. Son datos: nombres, canales, números.
-3. Escribe los `{{COMPLETAR: …}}`. Cada uno dice qué escribir y cuánto.
+2. Resuelve los `{{VALUE}}` con buscar/reemplazar. Son datos: nombres, canales, números.
+3. Escribe los `{{FILL: …}}`. Cada uno dice qué escribir y cuánto.
 4. Por cada stack que uses, copia `standards/_stack-template/` a `standards/<stack>/` y llénala.
 5. Registra la adopción como tu primer ADR en `adr/`.
 6. Comprueba que no queda ninguno con el comando de `PLACEHOLDERS.md`.
 
 ## Cómo cambiarlo
 
-- Cambiar una regla es un PR a este repo, revisado por {{RESPONSABLE_HANDBOOK}}.
+- Cambiar una regla es un PR a este repo, revisado por {{HANDBOOK_OWNER}}.
 - Subir o bajar el nivel de una regla (DEBE ↔ DEBERÍA) pide un ADR.
 - Cada documento cabe en una página (~400 palabras). Si crece, se divide.
 
@@ -57,4 +57,4 @@ El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su
 - Si ninguna regla cubre el caso, dilo. No inventes reglas ni IDs.
 - Ante una contradicción entre documentos, gana la regla de mayor nivel; si empatan, pregunta a un humano.
 
-¿Dudas? Pregunta en {{CANAL_INGENIERIA}}.
+¿Dudas? Pregunta en {{ENGINEERING_CHANNEL}}.
