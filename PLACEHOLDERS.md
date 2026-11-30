@@ -18,7 +18,7 @@ Reglas del registro:
 ## Cómo resolverlos
 
 1. `cp values.example.env values.local.env`, llena cada línea y corre `sh scripts/apply-values.sh`. Puedes correrlo las veces que quieras.
-2. Busca cada `{{FILL` de la tabla de abajo y reemplázalo, llaves incluidas, por el texto que pide.
+2. Busca cada `{{FILL` de la tabla `{{FILL …}}` y reemplázalo, llaves incluidas, por el texto que pide. Los de «En plantillas» se llenan después, en cada copia.
 3. `sh scripts/check-placeholders.sh` debe decir OK.
 
 ## `{{VALUE}}`

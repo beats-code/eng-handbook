@@ -26,13 +26,13 @@ Carga siempre este archivo. Después, según la tarea:
 
 ## Cómo citar en GitHub
 
-- Cada comentario empieza con el ID y el nivel: `**[PR-03 · DEBE]** Falta enlazar el ticket en la descripción.`
+- Cada comentario empieza con su intención (CR-03) y el ID con su nivel: `bloqueante: **[PR-03 · DEBE]** Falta enlazar el ticket.` Un DEBE incumplido es `bloqueante:`; un DEBERÍA, `sugerencia:`.
 - Un comentario por regla incumplida, en la línea afectada. Si el arreglo es concreto, agrega un bloque `suggestion`.
 - En el resumen del review, separa los DEBE incumplidos (bloquean el merge) de los DEBERÍA. Los PUEDE no se comentan salvo que te lo pidan.
 
 ## Si dos reglas chocan
 
-1. Una regla de un `.local.md` que dice «Reemplaza X» gana sobre X.
+1. Una regla que dice «Reemplaza X», en un `.local.md` o en un estándar de stack, gana sobre X.
 2. Si no, gana la de mayor nivel: DEBE sobre DEBERÍA sobre PUEDE.
 3. Si empatan, no decidas tú: pregúntalo en el PR.
 

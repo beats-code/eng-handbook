@@ -12,7 +12,7 @@ Estados: **Propuesto**, **Aceptado**, **Rechazado**, **Reemplazado por ADR-NNNN*
 ### ADR-01 · DEBE
 **Escribe un ADR cuando la decisión es cara de revertir.**
 Por qué: dentro de un año nadie recordará por qué se decidió así.
-- ✅ Elegir base de datos o proveedor, cambiar un contrato público o el modelo de datos, afectar a varios equipos, o cambiar el nivel de una regla de este handbook.
+- ✅ Elegir base de datos o proveedor, cambiar un contrato público o el modelo de datos, afectar a varios equipos, o reemplazar o bajar de nivel un DEBE de este handbook.
 - ❌ Un ADR para el nombre de una variable o la versión menor de una librería.
 
 ### ADR-02 · DEBE
