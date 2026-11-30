@@ -31,7 +31,7 @@ Reglas del registro:
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
 | `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md, templates/_repo/.github/pull_request_template.md |
 | `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md, ai/agent-roles.md, templates/README.md |
-| `{{PR_MIN_APPROVALS}}` | Aprobaciones necesarias para mergear. | 1 | process/pull-requests.md |
+| `{{PR_MIN_APPROVALS}}` | Aprobaciones humanas necesarias para mergear; 0 si no hay segundo revisor (PR-07). | 1 | process/pull-requests.md |
 | `{{PR_MAX_LINES}}` | Tamaño máximo recomendado de un PR, en líneas cambiadas. | 400 | process/pull-requests.md |
 | `{{FIRST_REVIEW_SLA}}` | Plazo para la primera respuesta a un PR. | 1 día hábil | process/code-review.md |
 | `{{POST_DEPLOY_WATCH_MINUTES}}` | Minutos de vigilancia después de desplegar. | 30 | process/releases.md |
