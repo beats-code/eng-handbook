@@ -38,6 +38,7 @@ Reglas del registro:
 | `{{INCIDENT_CHANNEL}}` | Canal donde se declara y coordina un incidente. | #incidentes | process/incidents.md |
 | `{{POSTMORTEM_DEADLINE}}` | Plazo para publicar el postmortem de un SEV1 o SEV2. | 5 días hábiles | process/incidents.md |
 | `{{CODE_LANGUAGE}}` | Idioma de los identificadores en el código. | inglés | standards/general/naming.md |
+| `{{ADR_APPROVERS}}` | Quién aprueba un ADR para que pase a Aceptado. | El tech lead del área y uno de otro equipo | adr/README.md |
 
 ## `{{FILL …}}`
 
@@ -52,7 +53,7 @@ Reglas del registro:
 
 ## En plantillas
 
-Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al adoptar el handbook sino en cada copia, y los scripts los ignoran. Estos placeholders se llenan al crear `standards/<stack>/` (ver `standards/_stack-template/README.md`).
+Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al adoptar el handbook sino en cada copia, y los scripts los ignoran. Los de `STACK_` se llenan al crear `standards/<stack>/` (ver `standards/_stack-template/README.md`); los de `ADR_`, en cada ADR nuevo (ver `adr/README.md`).
 
 | Nombre | Qué escribir | Ejemplo | Aparece en |
 |---|---|---|---|
@@ -64,6 +65,12 @@ Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al ado
 | `{{FILL STACK_ERRORS: …}}` | Mecanismo de errores, con ejemplo ✅ y ❌ de 3 líneas. | Excepciones con `cause` | standards/_stack-template/conventions.md |
 | `{{FILL STACK_LOGGING: …}}` | Librería de logging e id de correlación, con ejemplo de 2 líneas. | pino con `logger.child({ requestId })` | standards/_stack-template/conventions.md |
 | `{{FILL STACK_RULES: …}}` | Hasta 5 reglas propias del stack, o borrar la sección. | — | standards/_stack-template/conventions.md |
+| `{{FILL ADR_TITLE: …}}` | La decisión en una frase, en presente. | «Usamos PostgreSQL como base de datos principal» | adr/_template.md |
+| `{{FILL ADR_DATE: …}}` | Fecha de propuesta; al aceptarse, la de aceptación. | 2026-03-14 | adr/_template.md |
+| `{{FILL ADR_STATUS: …}}` | Estado del ADR. | Propuesto | adr/_template.md |
+| `{{FILL ADR_CONTEXT: …}}` | Problema, restricciones y alternativas descartadas. 1 a 3 párrafos. | — | adr/_template.md |
+| `{{FILL ADR_DECISION: …}}` | Qué se decidió, en voz activa. 1 párrafo. | «Usamos PostgreSQL 16 para todos los servicios nuevos.» | adr/_template.md |
+| `{{FILL ADR_CONSEQUENCES: …}}` | Qué se facilita, qué se complica y qué hay que hacer. 3 a 6 puntos. | — | adr/_template.md |
 
 ## Previstos
 
