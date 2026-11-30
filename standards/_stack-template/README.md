@@ -17,7 +17,7 @@ Esta carpeta no se edita: se copia. Sus `{{VALUE}}` se resuelven al adoptar el h
 
 2. En `conventions.md`, reemplaza el prefijo `STK` por uno propio de 2 a 4 letras (`TS`, `PY`, `GO`). `check-rules.sh` falla si queda algún `STK` fuera de la plantilla o si dos stacks usan el mismo ID.
 3. Llena cada `{{FILL STACK_…}}`. La instrucción dice qué y cuánto.
-4. Borra las reglas que no apliquen a tu stack antes de publicar. Como todavía no se usaron, no hace falta marcarlas `RETIRADA`.
+4. Borra las reglas que no apliquen a tu stack antes de publicar. Como todavía no se usaron, no hace falta marcarlas `DEPRECATED`.
 5. Corre `sh scripts/apply-values.sh`, `sh scripts/check-placeholders.sh` y `sh scripts/check-rules.sh`.
 
 ## Qué va en un estándar de stack

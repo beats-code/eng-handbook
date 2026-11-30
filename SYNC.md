@@ -37,7 +37,7 @@ Qué esperar:
 
 - **Placeholders nuevos:** `check-placeholders.sh` los lista. Si es un valor, cópialo de `values.example.env` a `values.local.env` y vuelve a aplicar. Si es un `FILL`, escríbelo.
 - **Conflictos:** solo aparecen donde escribiste un valor o un `FILL` y la plantilla cambió esa zona. Quédate con la redacción nueva y vuelve a poner tu texto. No resuelvas aceptando todo lo de la plantilla: borrarías tu contenido.
-- **Reglas retiradas:** si un `.local.md` reemplazaba una regla que ahora está `RETIRADA`, revisa si tu regla sigue teniendo sentido.
+- **Reglas en desuso:** si un `.local.md` reemplazaba una regla que ahora está `DEPRECATED`, revisa si tu regla sigue teniendo sentido.
 
 ## Proponer mejoras a la plantilla
 

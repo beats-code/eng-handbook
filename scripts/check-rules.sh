@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verifica las reglas del handbook:
-#   - cada regla tiene el formato "### PREFIJO-NN · NIVEL" (NIVEL: DEBE, DEBERÍA, PUEDE o RETIRADA);
+#   - cada regla tiene el formato "### PREFIJO-NN · NIVEL" (NIVEL: DEBE, DEBERÍA, PUEDE o DEPRECATED);
 #   - cada regla vigente trae "Por qué:", un ejemplo ✅ y uno ❌ (o un {{FILL}} que los pida);
 #   - el prefijo coincide con el «Prefijo de IDs» del encabezado del documento;
 #   - las reglas de un .local.md llevan L (PR-L01) y usan el prefijo de su documento hermano;
@@ -21,7 +21,7 @@ find . -name '*.md' -not -path './.git/*' -print | sed 's|^\./||' | sort | perl 
   }
   sub close_block {
     my $b = pop @blocks or return;
-    return if $b->{level} eq "RETIRADA" || $b->{text} =~ /\{\{FILL /;
+    return if $b->{level} eq "DEPRECATED" || $b->{text} =~ /\{\{FILL /;
     my @missing = grep { index($b->{text}, $_) < 0 } ("Por qué:", "✅", "❌");
     push @errors, "$b->{where}: $b->{id} no tiene " . join(", ", @missing) if @missing;
   }
@@ -39,8 +39,8 @@ find . -name '*.md' -not -path './.git/*' -print | sed 's|^\./||' | sort | perl 
       if ($line =~ /^#{1,3} /) { close_block() }
       if ($line =~ /^### ([A-Z]+-L?\d+)\b(.*)$/) {
         my ($id, $rest) = ($1, $2);
-        my ($level) = $rest =~ /^ · (DEBE|DEBERÍA|PUEDE|RETIRADA)\s*$/;
-        push @errors, "$file:$.: $id sin nivel válido (· DEBE, · DEBERÍA, · PUEDE o · RETIRADA)" unless $level;
+        my ($level) = $rest =~ /^ · (DEBE|DEBERÍA|PUEDE|DEPRECATED)\s*$/;
+        push @errors, "$file:$.: $id sin nivel válido (· DEBE, · DEBERÍA, · PUEDE o · DEPRECATED)" unless $level;
         push @blocks, { id => $id, level => $level // "", where => "$file:$.", text => "" };
         my ($p, $l) = $id =~ /^([A-Z]+)-(L?)/;
         if (!defined $prefix) { push @errors, "$file:$.: $id en un documento sin «Prefijo de IDs» en el encabezado" }

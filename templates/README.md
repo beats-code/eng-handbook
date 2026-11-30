@@ -7,7 +7,7 @@
 
 | Ruta | Qué es |
 |---|---|
-| `_repo/` | Archivos comunes que se copian a todo repo: `AGENTS.md`, plantilla de PR y `CODEOWNERS`. |
+| `_repo/` | Archivos comunes que se copian a todo repo: `AGENTS.md`, `CLAUDE.md`, plantilla de PR y `CODEOWNERS`. |
 | `_stack-template/` | Plantilla para documentar el scaffold de un stack. Se copia a `templates/<stack>/`. |
 
 ### TPL-01 · DEBE
@@ -19,7 +19,7 @@ Por qué: copiar un repo existente arrastra deudas y configuraciones que nadie r
 ### TPL-02 · DEBE
 **Copia los archivos de `_repo/` y llena sus `{{FILL …}}` antes del primer PR.**
 Por qué: sin `AGENTS.md`, los agentes no conocen las reglas; sin `CODEOWNERS`, nadie protege las áreas sensibles.
-- ✅ El primer commit trae `AGENTS.md`, `.github/pull_request_template.md` y `.github/CODEOWNERS` completos.
+- ✅ El primer commit trae `AGENTS.md`, `CLAUDE.md`, `.github/pull_request_template.md` y `.github/CODEOWNERS` completos.
 - ❌ Un `CODEOWNERS` vacío «para después».
 
 ### TPL-03 · DEBE

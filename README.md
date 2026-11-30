@@ -14,7 +14,7 @@
 | `ai/` | Reglas para código asistido por IA y para agentes. |
 | `adr/` | Cómo registrar decisiones de arquitectura. |
 | `templates/` | Lo que trae todo repo de código nuevo; plantilla de scaffold por stack. |
-| `AGENTS.md` | Qué carga un agente de IA y cómo cita las reglas. |
+| `AGENTS.md`, `CLAUDE.md` | Qué carga un agente de IA y cómo cita las reglas. `CLAUDE.md` solo importa `AGENTS.md` para Claude Code. |
 | `PLACEHOLDERS.md`, `SYNC.md` | Qué debe llenar tu empresa y cómo traer mejoras de la plantilla. |
 | `scripts/`, `.github/` | Resuelven y verifican placeholders y reglas, en local y en CI. |
 
@@ -34,7 +34,7 @@ Por qué: sin ticket nadie sabe qué problema resuelve el cambio.
 - **DEBERÍA**: lo esperado. Si no la sigues, explica por qué en el PR.
 - **PUEDE**: opcional.
 
-Cada documento declara el prefijo de sus IDs en el encabezado. Un ID nunca se reutiliza ni se renumera; una regla eliminada queda marcada `RETIRADA`. Las reglas propias llevan `L` (`PR-L01`) y van en el `.local.md` del documento.
+Cada documento declara el prefijo de sus IDs en el encabezado. Un ID nunca se reutiliza ni se renumera; una regla eliminada queda marcada como `DEPRECATED`. Las reglas propias llevan `L` (`PR-L01`) y van en el `.local.md` del documento.
 
 ## Cómo adoptarlo (1-2 días)
 
