@@ -53,3 +53,7 @@ Cada documento declara el prefijo de sus IDs en el encabezado. Un ID nunca se re
 - Cada documento cabe en una página (~400 palabras); si crece, se divide.
 
 ¿Dudas? Pregunta en {{ENGINEERING_CHANNEL}}.
+
+---
+
+Plantilla original: [beats-code/eng-handbook](https://github.com/beats-code/eng-handbook). Documentación bajo [CC BY 4.0](LICENSE): puedes copiarla y adaptarla citando la fuente. Los scripts, bajo [MIT](scripts/LICENSE).
