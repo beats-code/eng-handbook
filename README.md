@@ -8,25 +8,25 @@
 
 | Ruta | Qué contiene |
 |---|---|
-| `principles/` | Valores de ingeniería: cómo decidimos cuando no hay regla. |
-| `process/` | Pull requests, merge, code review, releases, despliegue seguro e incidentes, sobre GitHub. |
-| `standards/` | Naming, errores, logging, testing e índice de seguridad; plantilla para los estándares de cada stack. |
-| `ai/` | Reglas para código asistido por IA y para agentes. |
-| `adr/` | Cómo registrar decisiones de arquitectura. |
-| `templates/` | Lo que trae todo repo de código nuevo; plantilla de scaffold por stack. |
-| `AGENTS.md`, `CLAUDE.md` | Qué carga un agente de IA y cómo cita las reglas. `CLAUDE.md` solo importa `AGENTS.md` para Claude Code. |
-| `PLACEHOLDERS.md`, `SYNC.md` | Qué debe llenar tu empresa y cómo traer mejoras de la plantilla. |
-| `scripts/`, `.github/` | Resuelven y verifican placeholders y reglas, en local y en CI. |
+| `principles/` | Cómo decidimos cuando no hay regla. |
+| `process/` | PRs, merge, review, releases, despliegue e incidentes. |
+| `standards/` | Naming, errores, logging, testing, seguridad; plantilla por stack. |
+| `ai/` | Código asistido por IA y agentes. |
+| `adr/` | Decisiones de arquitectura. |
+| `templates/` | Lo que trae todo repo nuevo; scaffold por stack. |
+| `AGENTS.md`, `CLAUDE.md` | Qué carga un agente y cómo cita reglas. |
+| `ADOPTION.md`, `PLACEHOLDERS.md`, `SYNC.md` | Adoptar, qué llenar y cómo sincronizar. |
+| `scripts/`, `.github/` | Resolver y verificar, en local y en CI. |
 
-Lo propio de {{COMPANY_NAME}} vive en archivos propios (`*.local.md`, `adr/`, `standards/<stack>/`). En los archivos de la plantilla solo se tocan los placeholders; así puedes sincronizar cuando quieras.
+Lo propio de {{COMPANY_NAME}} vive en archivos propios (`*.local.md`, `adr/`, `standards/<stack>/`); en los de la plantilla solo se tocan placeholders, y así puedes sincronizar.
 
 ## Supuestos
 
-Asume GitHub para PRs, reviews, CODEOWNERS, CI y releases. Con otra plataforma, reemplaza en `.local.md` las reglas que dependen de ella (PR-04, PR-06, CR-06, REL-02, AIG-04, TPL-02, TPL-04) y adapta la sección «Cómo citar en GitHub» de `AGENTS.md` y el CI de `.github/`.
+Asume GitHub. Con otra plataforma, reemplaza en `.local.md` PR-04, PR-06, CR-06, REL-02, AIG-04, TPL-02 y TPL-04, y adapta `AGENTS.md` y el CI de `.github/`.
 
 ## Lo que NO incluye esta plantilla
 
-Arquitectura y dominio (`architecture/`, `domain/`): son la capa propia de cada empresa. Créalas en tu copia; la plantilla nunca las crea, así que no chocan al sincronizar. Tampoco trae código de ningún stack.
+Arquitectura ni dominio (`architecture/`, `domain/`): son de cada empresa y la plantilla nunca los crea. Tampoco código de ningún stack.
 
 ## Cómo leer una regla
 
@@ -44,14 +44,9 @@ Por qué: sin ticket nadie sabe qué problema resuelve el cambio.
 
 Cada documento declara el prefijo de sus IDs en el encabezado. Un ID nunca se reutiliza ni se renumera; una regla eliminada queda marcada como `DEPRECATED`. Las reglas propias llevan `L` (`PR-L01`) y van en el `.local.md` del documento.
 
-## Cómo adoptarlo (1-2 días)
+## Cómo adoptarlo
 
-1. Crea tu copia como dice `SYNC.md`.
-2. Copia `values.example.env` a `values.local.env`, llénalo y corre `sh scripts/apply-values.sh`.
-3. Escribe cada `{{FILL NAME: …}}` que lista `PLACEHOLDERS.md`.
-4. Por cada stack, copia `standards/_stack-template/` a `standards/<stack>/` y `templates/_stack-template/` a `templates/<stack>/`, y llénalas.
-5. Registra la adopción como tu primer ADR en `adr/`.
-6. Corre `sh scripts/check-placeholders.sh` y `sh scripts/check-rules.sh`: ambos deben decir OK.
+Sigue `ADOPTION.md`: en 1 a 2 días tienes tu copia lista.
 
 ## Cómo cambiarlo
 
