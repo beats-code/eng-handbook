@@ -15,7 +15,7 @@ Las reglas de seguridad viven en el documento donde se aplican, para que se cump
 | Datos personales y de prueba | LOG-02, AIG-03, TST-04 |
 | Dependencias | SIM-03, AIR-02 |
 | Herramientas y agentes de IA | AIG-01, AGT-02, AGT-03, AGT-04 |
-| Revisión y protección de rama | PR-06, CR-04 |
+| Revisión y protección de rama | PR-06, PR-07, CR-04 |
 | Brechas | INC-01, INC-03, INC-05 |
 
 Una regla de seguridad nueva va en el documento de su tema, con su prefijo, y se suma a esta tabla.
