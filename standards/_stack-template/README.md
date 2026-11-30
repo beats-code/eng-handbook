@@ -4,7 +4,7 @@
 > **Aplica a:** quien define los estándares de un lenguaje o framework en la empresa.
 > **Tipo:** plantilla.
 
-Esta carpeta no se edita: se copia. Los placeholders de aquí se llenan en la copia, no al adoptar el handbook, y los scripts ignoran las carpetas que empiezan con `_`.
+Esta carpeta no se edita: se copia. Sus `{{VALUE}}` se resuelven al adoptar el handbook; sus `{{FILL …}}` se llenan en la copia. `check-placeholders.sh` no marca como pendientes las rutas que empiezan con `_`.
 
 ## Pasos
 

@@ -1,0 +1,7 @@
+# Quién debe aprobar los cambios en cada ruta (PR-06, AIG-04).
+# Reemplaza estas líneas por las rutas sensibles de este repo y sus equipos de GitHub.
+# La última regla que coincide gana: deja la regla general primero.
+#
+# *              @org/equipo-del-repo
+# /auth/         @org/seguridad
+# /migrations/   @org/plataforma

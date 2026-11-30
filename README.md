@@ -44,7 +44,7 @@ Cada documento con reglas declara su prefijo de IDs en el encabezado (`OWN`, `PR
 1. Crea tu copia como dice `SYNC.md` («Primera vez»).
 2. Copia `values.example.env` a `values.local.env`, llénalo y corre `sh scripts/apply-values.sh`.
 3. Escribe cada `{{FILL NAME: …}}` que lista `PLACEHOLDERS.md`. La instrucción dice qué y cuánto.
-4. Por cada stack, copia `standards/_stack-template/` a `standards/<stack>/` y llénala.
+4. Por cada stack, copia `standards/_stack-template/` a `standards/<stack>/` y `templates/_stack-template/` a `templates/<stack>/`, y llénalas.
 5. Registra la adopción como tu primer ADR en `adr/`.
 6. Corre `sh scripts/check-placeholders.sh`: debe decir OK. CI lo corre en cada PR.
 

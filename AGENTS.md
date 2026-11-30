@@ -19,6 +19,7 @@ Carga siempre este archivo. Después, según la tarea:
 | Preparar un release | `process/releases.md`, `ai/agent-roles.md` |
 | Apoyar en un incidente | `process/incidents.md`, `ai/agent-roles.md` |
 | Proponer una decisión de arquitectura | `adr/README.md`, `adr/_template.md` |
+| Crear un repositorio de código | `templates/README.md`, `templates/<stack>/scaffold.md`, `templates/_repo/` |
 
 - Por cada archivo, carga también su `.local.md` si existe: ahí están las reglas propias de {{COMPANY_NAME}}.
 - `<stack>` es la carpeta del lenguaje de los archivos tocados. Si no existe, aplica solo `standards/general/` y dilo en tu respuesta.

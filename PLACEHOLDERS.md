@@ -25,12 +25,12 @@ Reglas del registro:
 
 | Nombre | Descripción | Ejemplo | Aparece en |
 |---|---|---|---|
-| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md, standards/_stack-template/conventions.md |
+| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md, standards/_stack-template/conventions.md, templates/_repo/AGENTS.md |
 | `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md, SYNC.md |
-| `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md |
+| `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md, templates/_repo/AGENTS.md, templates/_repo/.github/pull_request_template.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
-| `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md |
-| `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md, ai/agent-roles.md |
+| `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md, templates/_repo/.github/pull_request_template.md |
+| `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md, ai/agent-roles.md, templates/README.md |
 | `{{PR_MIN_APPROVALS}}` | Aprobaciones necesarias para mergear. | 1 | process/pull-requests.md |
 | `{{PR_MAX_LINES}}` | Tamaño máximo recomendado de un PR, en líneas cambiadas. | 400 | process/pull-requests.md |
 | `{{FIRST_REVIEW_SLA}}` | Plazo para la primera respuesta a un PR. | 1 día hábil | process/code-review.md |
@@ -53,11 +53,16 @@ Reglas del registro:
 
 ## En plantillas
 
-Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al adoptar el handbook sino en cada copia, y los scripts los ignoran. Los de `STACK_` se llenan al crear `standards/<stack>/` (ver `standards/_stack-template/README.md`); los de `ADR_`, en cada ADR nuevo (ver `adr/README.md`).
+Las carpetas y archivos que empiezan con `_` son plantillas. Sus `{{VALUE}}` se resuelven al adoptar el handbook, pero sus `FILL` se llenan en cada copia, y `check-placeholders.sh` no los marca como pendientes mientras sigan en la plantilla.
+
+- `STACK_`: al crear `standards/<stack>/` y `templates/<stack>/`.
+- `SCAFFOLD_`: al crear `templates/<stack>/`.
+- `ADR_`: en cada ADR nuevo (ver `adr/README.md`).
+- `REPO_`: al copiar `templates/_repo/` a un repositorio de código (TPL-02).
 
 | Nombre | Qué escribir | Ejemplo | Aparece en |
 |---|---|---|---|
-| `{{FILL STACK_NAME: …}}` | Nombre del stack. | TypeScript (Node.js) | standards/_stack-template/conventions.md |
+| `{{FILL STACK_NAME: …}}` | Nombre del stack. | TypeScript (Node.js) | standards/_stack-template/conventions.md, templates/_stack-template/scaffold.md |
 | `{{FILL STACK_FORMATTER: …}}` | Herramienta de formato y comando. 1 línea. | «Prettier: `npm run format`» | standards/_stack-template/conventions.md |
 | `{{FILL STACK_LINTER: …}}` | Linter, configuración y comando. 1 línea. | «ESLint, `eslint.config.js`, `npm run lint`» | standards/_stack-template/conventions.md |
 | `{{FILL STACK_TESTS: …}}` | Framework de tests, ubicación y comando. 1 a 2 líneas. | «Vitest, `*.test.ts` junto al código, `npm test`» | standards/_stack-template/conventions.md |
@@ -71,11 +76,11 @@ Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al ado
 | `{{FILL ADR_CONTEXT: …}}` | Problema, restricciones y alternativas descartadas. 1 a 3 párrafos. | — | adr/_template.md |
 | `{{FILL ADR_DECISION: …}}` | Qué se decidió, en voz activa. 1 párrafo. | «Usamos PostgreSQL 16 para todos los servicios nuevos.» | adr/_template.md |
 | `{{FILL ADR_CONSEQUENCES: …}}` | Qué se facilita, qué se complica y qué hay que hacer. 3 a 6 puntos. | — | adr/_template.md |
-
-## Previstos
-
-Se confirman (y pasan a las tablas de arriba) cuando se escriba la sección que los usa.
-
-| Nombre | Tipo | Descripción | Ejemplo | Sección |
-|---|---|---|---|---|
-| `{{PRIMARY_STACK}}` | VALUE | Stack principal de la empresa. | TypeScript + Node | standards/, templates/ |
+| `{{FILL SCAFFOLD_CREATE: …}}` | Cómo crear un repo de este stack. Máximo 3 pasos. | «`gh repo create acme/nuevo --template acme/template-typescript --private`» | templates/_stack-template/scaffold.md |
+| `{{FILL SCAFFOLD_TREE: …}}` | Árbol de carpetas comentado. Máximo 20 líneas. | `src/`, `tests/`, `.github/workflows/` | templates/_stack-template/scaffold.md |
+| `{{FILL SCAFFOLD_TASKS: …}}` | Tabla con el comando de setup, dev, test, lint y format. | `test` → `npm run test` | templates/_stack-template/scaffold.md |
+| `{{FILL SCAFFOLD_EXTRA_FILES: …}}` | Otros archivos que el stack siempre trae, o borrar el párrafo. | `tsconfig.json`: configuración del compilador | templates/_stack-template/scaffold.md |
+| `{{FILL REPO_STACK: …}}` | Carpeta del stack del repo en el handbook. | typescript | templates/_repo/AGENTS.md |
+| `{{FILL REPO_PURPOSE: …}}` | Qué hace el repo, en una frase. | «API de facturación.» | templates/_repo/AGENTS.md |
+| `{{FILL REPO_COMMANDS: …}}` | Comandos de setup, dev, test, lint y format del repo. | `npm run test` | templates/_repo/AGENTS.md |
+| `{{FILL REPO_SENSITIVE_AREAS: …}}` | Rutas del repo que requieren revisión de su CODEOWNER. | `src/auth/`, `migrations/` | templates/_repo/AGENTS.md |
