@@ -40,3 +40,7 @@ Por qué: un test atado a la implementación se rompe con cada refactor aunque n
 Por qué: cuando falla, el nombre debe decir qué se rompió sin abrir el archivo.
 - ✅ `rejectsExpiredCoupon`, `chargesShippingBelowMinimumOrder`
 - ❌ `test1`, `testCoupon`, `itWorks`
+
+## Cobertura
+
+Este handbook no fija una cobertura mínima: una meta de líneas empuja a probar lo fácil en vez de lo riesgoso (QUA-01). Si tu empresa quiere un número, escríbelo como regla propia en `testing.local.md`.
