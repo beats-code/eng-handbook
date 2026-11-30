@@ -9,7 +9,7 @@
 | Ruta | Qué contiene |
 |---|---|
 | `principles/` | Valores de ingeniería: cómo decidimos cuando no hay regla. |
-| `process/` | Pull requests, code review, releases e incidentes, sobre GitHub. |
+| `process/` | Pull requests, merge, code review, releases, despliegue seguro e incidentes, sobre GitHub. |
 | `standards/` | Naming, errores, logging, testing e índice de seguridad; plantilla para los estándares de cada stack. |
 | `ai/` | Reglas para código asistido por IA y para agentes. |
 | `adr/` | Cómo registrar decisiones de arquitectura. |
