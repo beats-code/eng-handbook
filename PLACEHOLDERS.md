@@ -38,6 +38,7 @@ Reglas del registro:
 | `{{INCIDENT_CHANNEL}}` | Canal donde se declara y coordina un incidente. | #incidentes | process/incidents.md |
 | `{{POSTMORTEM_DEADLINE}}` | Plazo para publicar el postmortem de un SEV1 o SEV2. | 5 días hábiles | process/incidents.md |
 | `{{CODE_LANGUAGE}}` | Idioma de los identificadores en el código. | inglés | standards/general/naming.md |
+| `{{AGENT_MAX_RETRIES}}` | Intentos fallidos tras los que un agente se detiene y pregunta. | 2 | ai/agent-roles.md |
 | `{{ADR_APPROVERS}}` | Quién aprueba un ADR para que pase a Aceptado. | El tech lead del área y uno de otro equipo | adr/README.md |
 
 ## `{{FILL …}}`
