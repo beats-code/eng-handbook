@@ -36,7 +36,10 @@ Por qué: borrar datos, desplegar o enviar un mensaje no se deshace con un rever
 - ❌ El agente publica un release o envía un email a clientes por su cuenta.
 
 ### AGT-05 · DEBE
-**Detente y pregunta cuando la tarea se sale de su alcance o no avanza.**
+**Detente y pregunta cuando la tarea se sale de su alcance o no avanza tras {{AGENT_MAX_RETRIES}} intentos fallidos.**
 Por qué: un agente que insiste genera cambios cada vez más grandes y difíciles de revisar.
-- ✅ Tras dos intentos fallidos de que pase un test, el agente explica qué probó y pide ayuda.
+
+Pregunta en un comentario del PR que cite esta regla, con lo que intentaste, lo que falló y lo que necesitas. Si todavía no hay PR, pregunta en la conversación con quien te asignó la tarea.
+
+- ✅ «pregunta: **[AGT-05 · DEBE]** Probé subir el timeout y aislar la base de datos; el test sigue fallando porque la fixture depende del orden. ¿Sigo por aquí o cambio de enfoque?»
 - ❌ Para que pase el test, el agente lo borra o lo marca como omitido.
