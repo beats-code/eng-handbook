@@ -6,11 +6,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-# Imprime "archivo<TAB>TIPO<TAB>NOMBRE" por cada placeholder en los .md (menos el registro).
+# Imprime "archivo<TAB>TIPO<TAB>NOMBRE" por cada placeholder en los .md y CODEOWNERS (menos el registro).
 # VALUE y NAME se ignoran: son los nombres de ejemplo con que se explica el formato.
 # Con "all" incluye las plantillas (rutas con algo que empieza con _); si no, las salta.
 scan() {
-  find . -name '*.md' -not -path './.git/*' -not -path './PLACEHOLDERS.md' -print | sed 's|^\./||' | sort |
+  find . \( -name '*.md' -o -name CODEOWNERS \) -not -path './.git/*' -not -path './PLACEHOLDERS.md' -print | sed 's|^\./||' | sort |
     { if [ "${1:-}" = all ]; then cat; else grep -vE '(^|/)_' || true; fi; } |
     while IFS= read -r file; do
       perl -ne '
