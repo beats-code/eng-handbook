@@ -6,17 +6,21 @@
 
 ## Qué hay aquí
 
-| Carpeta | Qué contiene | Tipo |
-|---|---|---|
-| `principles/` | Valores de ingeniería: cómo decidimos cuando no hay regla. | Agnóstico |
-| `process/` | Pull requests, code review, releases, incidentes. | Agnóstico |
-| `standards/general/` | Naming, errores, logging. | Agnóstico |
-| `standards/_stack-template/` | Plantilla para escribir los estándares de un stack. | Plantilla |
-| `ai/` | Reglas para código asistido por IA y para agentes. | Agnóstico |
-| `adr/` | Cómo registrar decisiones de arquitectura. | Agnóstico |
-| `templates/` | Estructura y convenciones para scaffolds por stack. | Plantilla |
+| Ruta | Qué contiene |
+|---|---|
+| `principles/` | Valores de ingeniería: cómo decidimos cuando no hay regla. |
+| `process/` | Pull requests, code review, releases e incidentes, sobre GitHub. |
+| `standards/general/` | Naming, errores, logging. |
+| `standards/_stack-template/` | Plantilla para los estándares de un stack. |
+| `ai/` | Reglas para código asistido por IA y para agentes. |
+| `adr/` | Cómo registrar decisiones de arquitectura. |
+| `templates/` | Estructura y convenciones para scaffolds por stack. |
+| `AGENTS.md` | Qué carga un agente de IA y cómo cita las reglas. |
+| `PLACEHOLDERS.md` | Todo lo que tu empresa debe llenar. |
+| `SYNC.md` | Cómo traer mejoras de la plantilla sin perder lo tuyo. |
+| `scripts/`, `.github/` | Resolver y verificar placeholders, en local y en CI. |
 
-Lo específico de {{COMPANY_NAME}} (arquitectura, dominio, decisiones) no vive en estas carpetas: va en ADRs y en los estándares de cada stack.
+Las reglas propias de {{COMPANY_NAME}} viven en archivos propios (`*.local.md`, `adr/`, `standards/<stack>/`). En los archivos de la plantilla solo se tocan los placeholders. Así puedes sincronizar cuando quieras.
 
 ## Cómo leer una regla
 
@@ -33,28 +37,23 @@ Por qué: sin ticket nadie sabe qué problema resuelve el cambio.
 - **DEBERÍA**: lo esperado. Si no la sigues, explica por qué en el PR.
 - **PUEDE**: opcional. Úsala si ayuda.
 
-El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su ID queda marcado como `RETIRADA` en el mismo documento.
+El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su ID queda marcado como `RETIRADA`. Las reglas propias llevan `L` en el ID (`PR-L01`) y viven en el `.local.md` del documento.
 
 ## Cómo adoptarlo (1-2 días)
 
-1. Clona el repo y abre `PLACEHOLDERS.md`.
-2. Resuelve los `{{VALUE}}` con buscar/reemplazar. Son datos: nombres, canales, números.
-3. Escribe los `{{FILL: …}}`. Cada uno dice qué escribir y cuánto.
-4. Por cada stack que uses, copia `standards/_stack-template/` a `standards/<stack>/` y llénala.
+1. Crea tu copia como dice `SYNC.md` («Primera vez»).
+2. Copia `values.example.env` a `values.local.env`, llénalo y corre `sh scripts/apply-values.sh`.
+3. Escribe cada `{{FILL NAME: …}}` que lista `PLACEHOLDERS.md`. La instrucción dice qué y cuánto.
+4. Por cada stack, copia `standards/_stack-template/` a `standards/<stack>/` y llénala.
 5. Registra la adopción como tu primer ADR en `adr/`.
-6. Comprueba que no queda ninguno con el comando de `PLACEHOLDERS.md`.
+6. Corre `sh scripts/check-placeholders.sh`: debe decir OK. CI lo corre en cada PR.
 
 ## Cómo cambiarlo
 
-- Cambiar una regla es un PR a este repo, revisado por {{HANDBOOK_OWNER}}.
-- Subir o bajar el nivel de una regla (DEBE ↔ DEBERÍA) pide un ADR.
+- Una regla nueva o distinta para {{COMPANY_NAME}} va en el `.local.md` del documento. Si reemplaza una de la plantilla, dilo: «Reemplaza PR-03».
+- Reemplazar o bajar de nivel un DEBE pide un ADR.
+- Todo cambio es un PR revisado por {{HANDBOOK_OWNER}}.
+- Si la mejora sirve a cualquier empresa, propónla en la plantilla (ver `SYNC.md`).
 - Cada documento cabe en una página (~400 palabras). Si crece, se divide.
-
-## Para agentes de IA
-
-- Carga este README y el documento que aplica a la tarea. Cada regla se entiende sola.
-- Cita reglas por ID en tus comentarios: `[PR-03] Falta el ticket en la descripción.`
-- Si ninguna regla cubre el caso, dilo. No inventes reglas ni IDs.
-- Ante una contradicción entre documentos, gana la regla de mayor nivel; si empatan, pregunta a un humano.
 
 ¿Dudas? Pregunta en {{ENGINEERING_CHANNEL}}.

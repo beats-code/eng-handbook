@@ -1,0 +1,22 @@
+name: handbook-checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  placeholders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # En la plantilla: cada placeholder usado está registrado.
+      - name: Registro de placeholders
+        if: github.repository == 'beats-code/eng-handbook'
+        run: sh scripts/check-placeholders.sh --registry
+
+      # En la copia de una empresa: no queda ninguno sin resolver.
+      - name: Placeholders resueltos
+        if: github.repository != 'beats-code/eng-handbook'
+        run: sh scripts/check-placeholders.sh

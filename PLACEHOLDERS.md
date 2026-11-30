@@ -6,43 +6,32 @@
 
 ## Los dos tipos
 
-- `{{VALUE}}`: un dato. Se resuelve con buscar/reemplazar en todo el repo.
-- `{{FILL: instrucción}}`: contenido que alguien escribe. La instrucción dice qué y cuánto.
+- `{{VALUE}}`: un dato (nombre, canal, número). Se resuelve con `scripts/apply-values.sh` desde `values.local.env`.
+- `{{FILL NAME: instrucción}}`: contenido que alguien escribe. La instrucción dice qué y cuánto.
 
 Reglas del registro:
 
-- Mismo concepto, mismo nombre en todos los documentos.
-- Nombres en MAYÚSCULAS_CON_GUION_BAJO, en inglés.
-- Todo placeholder nuevo entra aquí en el mismo PR que lo introduce.
+- Nombres en inglés, en MAYÚSCULAS_CON_GUION_BAJO. Mismo concepto, mismo nombre en todos los documentos.
+- Todo placeholder nuevo entra aquí en el mismo PR que lo introduce, con todos los archivos donde aparece. Si es `VALUE`, también entra en `values.example.env`.
+- Este archivo no se resuelve: es el registro, y los scripts lo ignoran.
 
-## Orden recomendado
+## Cómo resolverlos
 
-1. Resuelve primero los `{{VALUE}}`: tardas minutos y desbloquean el resto. Este archivo no se toca: es el registro.
+1. `cp values.example.env values.local.env`, llena cada línea y corre `sh scripts/apply-values.sh`. Puedes correrlo las veces que quieras.
+2. Busca cada `{{FILL` de la tabla de abajo y reemplázalo, llaves incluidas, por el texto que pide.
+3. `sh scripts/check-placeholders.sh` debe decir OK.
 
-```
-# Reemplaza un valor en todo el repo, menos en este registro (macOS y Linux)
-grep -rlF '{{COMPANY_NAME}}' --include='*.md' . | grep -v PLACEHOLDERS.md \
-  | xargs perl -pi -e 's/\{\{COMPANY_NAME\}\}/Acme/g'
-```
-
-2. Después los `{{FILL: …}}`, archivo por archivo.
-3. Verifica que no quede ninguno. El comando no debe imprimir nada:
-
-```
-grep -rnE '\{\{(FILL:|[A-Z_]+\}\})' --include='*.md' . \
-  | grep -v PLACEHOLDERS.md | grep -vE '\{\{(VALUE|FILL: (…|instrucción))\}\}'
-```
-
-## Placeholders `{{VALUE}}`
+## `{{VALUE}}`
 
 | Nombre | Descripción | Ejemplo | Aparece en |
 |---|---|---|---|
-| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md |
-| `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md |
+| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md |
+| `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md, SYNC.md |
+| `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
 | `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md |
 
-## Placeholders `{{FILL: …}}`
+## `{{FILL …}}`
 
 Ninguno todavía. Los primeros llegan con `process/` y `ai/`.
 
@@ -57,5 +46,5 @@ Se confirman (y pasan a las tablas de arriba) cuando se escriba la sección que 
 | `{{PR_MIN_APPROVALS}}` | VALUE | Aprobaciones necesarias para mergear. | 1 | process/ |
 | `{{FIRST_REVIEW_SLA}}` | VALUE | Plazo para la primera revisión de un PR. | 1 día hábil | process/ |
 | `{{INCIDENT_CHANNEL}}` | VALUE | Canal donde se coordina un incidente. | #incidentes | process/ |
-| `{{APPROVED_AI_TOOLS}}` | FILL | Lista de herramientas de IA permitidas y para qué. | — | ai/ |
-| `{{DATA_CLASSIFICATION}}` | FILL | Qué datos nunca pueden salir hacia una herramienta de IA. | — | ai/ |
+| `{{FILL APPROVED_AI_TOOLS: …}}` | FILL | Lista de herramientas de IA permitidas y para qué. | — | ai/ |
+| `{{FILL DATA_CLASSIFICATION: …}}` | FILL | Qué datos nunca pueden salir hacia una herramienta de IA. | — | ai/ |
