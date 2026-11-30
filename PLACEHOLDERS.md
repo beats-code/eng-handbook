@@ -25,9 +25,9 @@ Reglas del registro:
 
 | Nombre | Descripción | Ejemplo | Aparece en |
 |---|---|---|---|
-| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md, standards/_stack-template/conventions.md, templates/_repo/AGENTS.md |
+| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md, standards/_stack-template/conventions.md, templates/_repo/AGENTS.md, adr/_example-adoption.md |
 | `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md, SYNC.md |
-| `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md, templates/_repo/AGENTS.md, templates/_repo/.github/pull_request_template.md |
+| `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md, templates/_repo/AGENTS.md, templates/_repo/.github/pull_request_template.md, adr/_example-adoption.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
 | `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md, templates/_repo/.github/pull_request_template.md |
 | `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md, ai/agent-roles.md, templates/README.md |
@@ -85,3 +85,4 @@ Las carpetas y archivos que empiezan con `_` son plantillas. Sus `{{VALUE}}` se 
 | `{{FILL REPO_PURPOSE: …}}` | Qué hace el repo, en una frase. | «API de facturación.» | templates/_repo/AGENTS.md |
 | `{{FILL REPO_COMMANDS: …}}` | Comandos de setup, dev, test, lint y format del repo. | `npm run test` | templates/_repo/AGENTS.md |
 | `{{FILL REPO_SENSITIVE_AREAS: …}}` | Rutas del repo que requieren revisión de su CODEOWNER. | `src/auth/`, `migrations/` | templates/_repo/AGENTS.md |
+| `{{FILL REPO_CODEOWNERS: …}}` | Una línea por ruta con su equipo de GitHub; la regla general primero. | `/auth/ @acme/seguridad` | templates/_repo/.github/CODEOWNERS |

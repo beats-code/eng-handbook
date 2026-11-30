@@ -1,7 +1,8 @@
 # Quién debe aprobar los cambios en cada ruta (PR-06, AIG-04).
-# Reemplaza estas líneas por las rutas sensibles de este repo y sus equipos de GitHub.
 # La última regla que coincide gana: deja la regla general primero.
-#
-# *              @org/equipo-del-repo
-# /auth/         @org/seguridad
-# /migrations/   @org/plataforma
+# Ejemplo:
+#   *              @org/equipo-del-repo
+#   /auth/         @org/seguridad
+#   /migrations/   @org/plataforma
+
+{{FILL REPO_CODEOWNERS: reemplaza esta línea por una línea por ruta con su equipo de GitHub (regla general primero, luego las rutas sensibles de REPO_SENSITIVE_AREAS).}}

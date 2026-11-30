@@ -8,7 +8,7 @@ Sincronizar es opcional. Tu copia funciona igual si nunca lo haces.
 
 ## Qué es de quién
 
-- **De tu empresa** (la plantilla nunca los crea ni los toca): `values.local.env`, `*.local.md`, `standards/<stack>/`, `templates/<stack>/` y los ADR numerados en `adr/`.
+- **De tu empresa** (la plantilla nunca los crea ni los toca): `values.local.env`, `*.local.md`, `standards/<stack>/`, `templates/<stack>/`, `architecture/`, `domain/` y los ADR numerados en `adr/`.
 - **De la plantilla:** todo lo demás. Ahí solo cambias placeholders. Conserva `LICENSE`, `scripts/LICENSE` y la línea de licencia al final del README: la licencia pide citar la fuente.
 
 ## Primera vez
