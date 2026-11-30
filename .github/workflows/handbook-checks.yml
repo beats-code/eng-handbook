@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Formato e IDs de las reglas
+        run: sh scripts/check-rules.sh
+
       # En la plantilla: cada placeholder usado está registrado.
       - name: Registro de placeholders
         if: github.repository == 'beats-code/eng-handbook'

@@ -48,4 +48,4 @@ Abre un issue o PR en `beats-code/eng-handbook`. Solo lo que sirva a cualquier e
 - Nunca crea archivos de la lista «De tu empresa».
 - Cada `{{FILL NAME: …}}` va en su propio párrafo, para que un conflicto no arrastre texto ajeno.
 - Nunca reutiliza un ID ni cambia el significado de un placeholder: crea uno nuevo.
-- CI corre `sh scripts/check-placeholders.sh --registry` en cada PR.
+- CI corre `sh scripts/check-placeholders.sh --registry` y `sh scripts/check-rules.sh` en cada PR.

@@ -18,7 +18,7 @@
 | `AGENTS.md` | Qué carga un agente de IA y cómo cita las reglas. |
 | `PLACEHOLDERS.md` | Todo lo que tu empresa debe llenar. |
 | `SYNC.md` | Cómo traer mejoras de la plantilla sin perder lo tuyo. |
-| `scripts/`, `.github/` | Resolver y verificar placeholders, en local y en CI. |
+| `scripts/`, `.github/` | Resolver placeholders y verificar placeholders y reglas, en local y en CI. |
 
 Las reglas propias de {{COMPANY_NAME}} viven en archivos propios (`*.local.md`, `adr/`, `standards/<stack>/`). En los archivos de la plantilla solo se tocan los placeholders. Así puedes sincronizar cuando quieras.
 
@@ -37,7 +37,7 @@ Por qué: sin ticket nadie sabe qué problema resuelve el cambio.
 - **DEBERÍA**: lo esperado. Si no la sigues, explica por qué en el PR.
 - **PUEDE**: opcional. Úsala si ayuda.
 
-El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su ID queda marcado como `RETIRADA`. Las reglas propias llevan `L` en el ID (`PR-L01`) y viven en el `.local.md` del documento.
+Cada documento con reglas declara su prefijo de IDs en el encabezado (`OWN`, `PR`…). El ID es estable: nunca se reutiliza ni se renumera. Si una regla se elimina, su ID queda marcado como `RETIRADA`. Las reglas propias llevan `L` en el ID (`PR-L01`) y viven en el `.local.md` del documento.
 
 ## Cómo adoptarlo (1-2 días)
 
