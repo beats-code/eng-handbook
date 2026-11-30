@@ -40,5 +40,5 @@ Por qué: la IA resuelve el camino feliz y suele omitir los bordes.
 ### AIR-06 · DEBE
 **Si el autor no puede explicar una parte del código, esa parte no se mergea.**
 Por qué: quien mergea responde por el código (OWN-01), y nadie responde por lo que no entiende.
-- ✅ «pregunta: ¿por qué este reintento usa 7 segundos?» y el autor lo justifica.
-- ❌ «No sé, así lo generó.»
+- ✅ «bloqueante: **[AIR-06 · DEBE]** nadie supo explicar por qué este reintento usa 7 segundos. Explícalo o simplifícalo antes de mergear.»
+- ❌ Aprobar aunque el autor respondió «No sé, así lo generó».
