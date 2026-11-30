@@ -36,7 +36,7 @@ Por qué: un comentario que se siente como ataque se discute; uno con alternativ
 - ❌ «¿Por qué hiciste esto así?»
 
 ### CR-06 · DEBE
-**Responde cada comentario. Quien lo abrió marca el hilo como resuelto.**
+**El autor responde cada comentario; quien revisa, no el autor, marca el hilo como resuelto.**
 Por qué: un hilo cerrado por el autor puede esconder un problema que nadie verificó.
 - ✅ El autor responde «Arreglado en a1b2c3d» y quien revisa lo comprueba y resuelve.
 - ❌ El autor resuelve todos los hilos sin responder y vuelve a pedir review.

@@ -26,7 +26,15 @@ Carga siempre este archivo. Después, según la tarea:
 
 ## Cómo citar en GitHub
 
-- Cada comentario empieza con su intención (CR-03) y el ID con su nivel: `bloqueante: **[PR-03 · DEBE]** Falta enlazar el ticket.` Un DEBE incumplido es `bloqueante:`; un DEBERÍA, `sugerencia:`.
+Cada comentario empieza con su intención (CR-03) y, si hay una regla detrás, su ID con el nivel: `bloqueante: **[PR-03 · DEBE]** Falta enlazar el ticket.`
+
+| Prefijo | Cuándo |
+|---|---|
+| `bloqueante:` | Se incumple una regla DEBE. |
+| `sugerencia:` | Se incumple una regla DEBERÍA. |
+| `pregunta:` | Duda genuina: te falta contexto para saber si se incumple una regla. No la uses para disfrazar un bloqueante. |
+| `nit:` | Detalle menor y opcional, sin regla detrás; el autor puede ignorarlo. |
+
 - Un comentario por regla incumplida, en la línea afectada. Si el arreglo es concreto, agrega un bloque `suggestion`.
 - En el resumen del review, separa los DEBE incumplidos (bloquean el merge) de los DEBERÍA. Los PUEDE no se comentan salvo que te lo pidan.
 
