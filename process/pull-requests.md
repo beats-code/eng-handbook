@@ -36,7 +36,7 @@ Por qué: pasado ese tamaño, la revisión se vuelve superficial.
 - ❌ Un PR enorme con «es que todo está relacionado».
 
 ### PR-06 · DEBE
-**Mergea a `{{MAIN_BRANCH}}` solo con {{PR_MIN_APPROVALS}} aprobación(es) humanas, o con el review del dueño si aplica PR-07, y todos los checks en verde.**
+**Mergea a una rama protegida (`{{MAIN_BRANCH}}` y las del camino de release, REL-01) solo con {{PR_MIN_APPROVALS}} aprobación(es) humanas, o con el review del dueño si aplica PR-07, y todos los checks en verde.**
 Por qué: la protección de rama solo sirve si nadie la esquiva.
 - ✅ Esperas la aprobación del CODEOWNER del módulo que tocaste.
 - ❌ Usas permisos de admin para saltarte la protección «porque es urgente».

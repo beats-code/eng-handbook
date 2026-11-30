@@ -8,7 +8,7 @@
 | Rol | Puede | No puede |
 |---|---|---|
 | Revisor | Comentar PRs y sugerir cambios. | Aprobar, mergear o cerrar PRs. |
-| Autor | Crear ramas, commits y PRs en borrador. | Hacer push a `{{MAIN_BRANCH}}` o mergear. |
+| Autor | Crear ramas, commits y PRs en borrador. | Hacer push a ramas protegidas o mergear. |
 | Operaciones | Leer logs y métricas, proponer acciones. | Ejecutar acciones en producción sin aprobación. |
 
 ### AGT-01 · DEBE
