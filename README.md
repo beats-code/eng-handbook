@@ -20,6 +20,14 @@
 
 Lo propio de {{COMPANY_NAME}} vive en archivos propios (`*.local.md`, `adr/`, `standards/<stack>/`). En los archivos de la plantilla solo se tocan los placeholders; así puedes sincronizar cuando quieras.
 
+## Supuestos
+
+Asume GitHub para PRs, reviews, CODEOWNERS, CI y releases. Con otra plataforma, reemplaza en `.local.md` las reglas que dependen de ella (PR-04, PR-06, CR-06, REL-02, AIG-04, TPL-02, TPL-04) y adapta la sección «Cómo citar en GitHub» de `AGENTS.md` y el CI de `.github/`.
+
+## Lo que NO incluye esta plantilla
+
+Arquitectura y dominio (`architecture/`, `domain/`): son la capa propia de cada empresa. Créalas en tu copia; la plantilla nunca las crea, así que no chocan al sincronizar. Tampoco trae código de ningún stack.
+
 ## Cómo leer una regla
 
 ```

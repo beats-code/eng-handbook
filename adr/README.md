@@ -5,7 +5,7 @@
 > **Tipo:** agnóstico.
 > **Prefijo de IDs:** `ADR`
 
-Cada ADR es un archivo `adr/NNNN-titulo-en-kebab-case.md`, con número correlativo de 4 dígitos y nombre en inglés: `0007-use-postgresql-as-main-database.md`. Se crea copiando `_template.md`. El primero, `0001`, registra la adopción de este handbook.
+Cada ADR es un archivo `adr/NNNN-titulo-en-kebab-case.md`, con número correlativo de 4 dígitos y nombre en inglés: `0007-use-postgresql-as-main-database.md`. Se crea copiando `_template.md`. El primero, `0001`, registra la adopción de este handbook; `_example-adoption.md` es un ejemplo completo que puedes copiar como punto de partida.
 
 Estados: **Propuesto**, **Aceptado**, **Rechazado**, **Reemplazado por ADR-NNNN** y **Obsoleto**.
 
