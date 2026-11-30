@@ -1,4 +1,4 @@
-<!-- Reglas: process/pull-requests.md y ai/guardrails.md en {{HANDBOOK_REPO}}. -->
+<!-- Reglas: process/pull-requests.md, process/merging.md y ai/guardrails.md en {{HANDBOOK_REPO}}. -->
 
 ## Qué cambia
 

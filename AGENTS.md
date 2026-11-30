@@ -14,9 +14,9 @@ Carga siempre este archivo. Después, según la tarea:
 
 | Tarea | Archivos |
 |---|---|
-| Revisar un PR | `process/pull-requests.md`, `process/code-review.md`, `ai/review-criteria.md`, `standards/general/`, `standards/<stack>/` |
+| Revisar un PR | `process/pull-requests.md`, `process/merging.md`, `process/code-review.md`, `ai/review-criteria.md`, `standards/general/`, `standards/<stack>/` |
 | Generar o cambiar código | `ai/guardrails.md`, `ai/agent-roles.md`, `standards/general/`, `standards/<stack>/` |
-| Preparar un release | `process/releases.md`, `ai/agent-roles.md` |
+| Preparar un release | `process/releases.md`, `process/deploy-safety.md`, `ai/agent-roles.md` |
 | Apoyar en un incidente | `process/incidents.md`, `ai/agent-roles.md` |
 | Proponer una decisión de arquitectura | `adr/README.md`, `adr/_template.md` |
 | Crear un repositorio de código | `templates/README.md`, `templates/<stack>/scaffold.md`, `templates/_repo/` |
