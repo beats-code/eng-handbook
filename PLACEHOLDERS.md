@@ -29,11 +29,22 @@ Reglas del registro:
 | `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md, SYNC.md |
 | `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
-| `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md |
+| `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md |
+| `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md |
+| `{{PR_MIN_APPROVALS}}` | Aprobaciones necesarias para mergear. | 1 | process/pull-requests.md |
+| `{{PR_MAX_LINES}}` | Tamaño máximo recomendado de un PR, en líneas cambiadas. | 400 | process/pull-requests.md |
+| `{{FIRST_REVIEW_SLA}}` | Plazo para la primera respuesta a un PR. | 1 día hábil | process/code-review.md |
+| `{{POST_DEPLOY_WATCH_MINUTES}}` | Minutos de vigilancia después de desplegar. | 30 | process/releases.md |
+| `{{INCIDENT_CHANNEL}}` | Canal donde se declara y coordina un incidente. | #incidentes | process/incidents.md |
+| `{{POSTMORTEM_DEADLINE}}` | Plazo para publicar el postmortem de un SEV1 o SEV2. | 5 días hábiles | process/incidents.md |
 
 ## `{{FILL …}}`
 
-Ninguno todavía. Los primeros llegan con `process/` y `ai/`.
+| Nombre | Qué escribir | Ejemplo | Aparece en |
+|---|---|---|---|
+| `{{FILL ROLLBACK_PROCEDURE: …}}` | Pasos para revertir un release, con el comando o botón exacto. Máximo 5 pasos. | «1. En GitHub Actions, abre el workflow `deploy`. 2. Run workflow con el tag anterior…» | process/releases.md |
+| `{{FILL RELEASE_FREEZE: …}}` | Cuándo no se despliega a producción y quién autoriza excepciones. 1 a 3 líneas. | «Viernes desde las 15:00 y fines de semana. Excepciones: el CTO.» | process/releases.md |
+| `{{FILL INCIDENT_PAGING: …}}` | Cómo llamar a la guardia y a quién escalar si no responde. 2 a 3 líneas. | «`/pd trigger` en Slack. Si no responde en 10 min, llama al lead de plataforma.» | process/incidents.md |
 
 ## Previstos
 
@@ -42,9 +53,5 @@ Se confirman (y pasan a las tablas de arriba) cuando se escriba la sección que 
 | Nombre | Tipo | Descripción | Ejemplo | Sección |
 |---|---|---|---|---|
 | `{{PRIMARY_STACK}}` | VALUE | Stack principal de la empresa. | TypeScript + Node | standards/, templates/ |
-| `{{MAIN_BRANCH}}` | VALUE | Rama de integración. | main | process/ |
-| `{{PR_MIN_APPROVALS}}` | VALUE | Aprobaciones necesarias para mergear. | 1 | process/ |
-| `{{FIRST_REVIEW_SLA}}` | VALUE | Plazo para la primera revisión de un PR. | 1 día hábil | process/ |
-| `{{INCIDENT_CHANNEL}}` | VALUE | Canal donde se coordina un incidente. | #incidentes | process/ |
 | `{{FILL APPROVED_AI_TOOLS: …}}` | FILL | Lista de herramientas de IA permitidas y para qué. | — | ai/ |
 | `{{FILL DATA_CLASSIFICATION: …}}` | FILL | Qué datos nunca pueden salir hacia una herramienta de IA. | — | ai/ |
