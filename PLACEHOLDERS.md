@@ -25,7 +25,7 @@ Reglas del registro:
 
 | Nombre | Descripción | Ejemplo | Aparece en |
 |---|---|---|---|
-| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md |
+| `{{COMPANY_NAME}}` | Nombre corto de la empresa. | Acme | README.md, AGENTS.md, SYNC.md, standards/_stack-template/conventions.md |
 | `{{HANDBOOK_OWNER}}` | Persona o equipo que aprueba cambios al handbook. | Equipo de Plataforma | README.md, SYNC.md |
 | `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
@@ -37,6 +37,7 @@ Reglas del registro:
 | `{{POST_DEPLOY_WATCH_MINUTES}}` | Minutos de vigilancia después de desplegar. | 30 | process/releases.md |
 | `{{INCIDENT_CHANNEL}}` | Canal donde se declara y coordina un incidente. | #incidentes | process/incidents.md |
 | `{{POSTMORTEM_DEADLINE}}` | Plazo para publicar el postmortem de un SEV1 o SEV2. | 5 días hábiles | process/incidents.md |
+| `{{CODE_LANGUAGE}}` | Idioma de los identificadores en el código. | inglés | standards/general/naming.md |
 
 ## `{{FILL …}}`
 
@@ -45,6 +46,21 @@ Reglas del registro:
 | `{{FILL ROLLBACK_PROCEDURE: …}}` | Pasos para revertir un release, con el comando o botón exacto. Máximo 5 pasos. | «1. En GitHub Actions, abre el workflow `deploy`. 2. Run workflow con el tag anterior…» | process/releases.md |
 | `{{FILL RELEASE_FREEZE: …}}` | Cuándo no se despliega a producción y quién autoriza excepciones. 1 a 3 líneas. | «Viernes desde las 15:00 y fines de semana. Excepciones: el CTO.» | process/releases.md |
 | `{{FILL INCIDENT_PAGING: …}}` | Cómo llamar a la guardia y a quién escalar si no responde. 2 a 3 líneas. | «`/pd trigger` en Slack. Si no responde en 10 min, llama al lead de plataforma.» | process/incidents.md |
+
+## En plantillas
+
+Las carpetas y archivos que empiezan con `_` son plantillas: no se llenan al adoptar el handbook sino en cada copia, y los scripts los ignoran. Estos placeholders se llenan al crear `standards/<stack>/` (ver `standards/_stack-template/README.md`).
+
+| Nombre | Qué escribir | Ejemplo | Aparece en |
+|---|---|---|---|
+| `{{FILL STACK_NAME: …}}` | Nombre del stack. | TypeScript (Node.js) | standards/_stack-template/conventions.md |
+| `{{FILL STACK_FORMATTER: …}}` | Herramienta de formato y comando. 1 línea. | «Prettier: `npm run format`» | standards/_stack-template/conventions.md |
+| `{{FILL STACK_LINTER: …}}` | Linter, configuración y comando. 1 línea. | «ESLint, `eslint.config.js`, `npm run lint`» | standards/_stack-template/conventions.md |
+| `{{FILL STACK_TESTS: …}}` | Framework de tests, ubicación y comando. 1 a 2 líneas. | «Vitest, `*.test.ts` junto al código, `npm test`» | standards/_stack-template/conventions.md |
+| `{{FILL STACK_DEPENDENCIES: …}}` | Gestor de paquetes y lockfile. 1 línea. | «pnpm, `pnpm-lock.yaml`» | standards/_stack-template/conventions.md |
+| `{{FILL STACK_ERRORS: …}}` | Mecanismo de errores, con ejemplo ✅ y ❌ de 3 líneas. | Excepciones con `cause` | standards/_stack-template/conventions.md |
+| `{{FILL STACK_LOGGING: …}}` | Librería de logging e id de correlación, con ejemplo de 2 líneas. | pino con `logger.child({ requestId })` | standards/_stack-template/conventions.md |
+| `{{FILL STACK_RULES: …}}` | Hasta 5 reglas propias del stack, o borrar la sección. | — | standards/_stack-template/conventions.md |
 
 ## Previstos
 

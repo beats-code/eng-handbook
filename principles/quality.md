@@ -20,8 +20,8 @@ Por qué: lo que se deja «para después» llega a producción.
 ### QUA-03 · DEBE
 **No pongas secretos en el código, los logs ni los prompts.**
 Por qué: un secreto que tocó el repositorio o una herramienta externa hay que darlo por filtrado.
-- ✅ `clave = leer_secreto("PAGOS_API_KEY")`
-- ❌ `clave = "a8f3c1d9e07b42..."`
+- ✅ `apiKey = readSecret("PAYMENTS_API_KEY")`
+- ❌ `apiKey = "a8f3c1d9e07b42..."`
 
 ### QUA-04 · DEBERÍA
 **Haz observable lo que construyes: si falla, debes enterarte antes que el usuario.**

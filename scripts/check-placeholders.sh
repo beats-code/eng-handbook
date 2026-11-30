@@ -8,8 +8,10 @@ cd "$(dirname "$0")/.."
 
 # Imprime "archivo<TAB>TIPO<TAB>NOMBRE" por cada placeholder en los .md (menos el registro).
 # VALUE y NAME se ignoran: son los nombres de ejemplo con que se explica el formato.
+# Con "all" incluye las plantillas (rutas con algo que empieza con _); si no, las salta.
 scan() {
   find . -name '*.md' -not -path './.git/*' -not -path './PLACEHOLDERS.md' -print | sed 's|^\./||' | sort |
+    { if [ "${1:-}" = all ]; then cat; else grep -vE '(^|/)_' || true; fi; } |
     while IFS= read -r file; do
       perl -ne '
         while (/\{\{(?:FILL ([A-Z0-9_]+):[^}]*|([A-Z0-9_]+))\}\}/g) {
@@ -23,7 +25,7 @@ scan() {
 TAB=$(printf '\t')
 
 if [ "${1:-}" = "--registry" ]; then
-  errors=$(scan | while IFS="$TAB" read -r file type name; do
+  errors=$(scan all | while IFS="$TAB" read -r file type name; do
     if [ "$type" = FILL ]; then pattern="{{FILL $name:"; else pattern="{{$name}}"; fi
     row=$(grep -F "$pattern" PLACEHOLDERS.md | grep '^|' || true)
     if [ -z "$row" ]; then

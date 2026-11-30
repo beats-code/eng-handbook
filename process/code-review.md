@@ -14,13 +14,13 @@ Por qué: un PR esperando bloquea a su autor y envejece contra la rama principal
 ### CR-02 · DEBE
 **Revisa comportamiento, diseño y riesgo. El estilo es trabajo del linter.**
 Por qué: el tiempo de quien revisa vale más en lo que una herramienta no ve.
-- ✅ «¿Qué pasa si `pedido.items` llega vacío? Aquí dividirías por cero.»
+- ✅ «¿Qué pasa si `order.items` llega vacío? Aquí dividirías por cero.»
 - ❌ Veinte comentarios sobre espacios y comillas.
 
 ### CR-03 · DEBE
 **Empieza cada comentario con su intención: `bloqueante:`, `sugerencia:`, `pregunta:` o `nit:`.**
 Por qué: el autor necesita saber qué es obligatorio y qué es opinión.
-- ✅ «bloqueante: este endpoint no valida permisos.» / «nit: `datos2` no dice qué contiene.»
+- ✅ «bloqueante: este endpoint no valida permisos.» / «nit: `data2` no dice qué contiene.»
 - ❌ «Yo esto lo haría distinto.»
 
 ### CR-04 · DEBE
@@ -32,7 +32,7 @@ Por qué: una aprobación es tu firma; vale lo que entendiste.
 ### CR-05 · DEBERÍA
 **Comenta el código, no a la persona, y propón una alternativa cuando señales un problema.**
 Por qué: un comentario que se siente como ataque se discute; uno con alternativa se arregla.
-- ✅ «sugerencia: un `mapa` aquí evita la búsqueda lineal. Algo así: …»
+- ✅ «sugerencia: un diccionario aquí evita la búsqueda lineal. Algo así: …»
 - ❌ «¿Por qué hiciste esto así?»
 
 ### CR-06 · DEBE

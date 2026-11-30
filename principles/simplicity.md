@@ -28,12 +28,12 @@ Por qué: cada dependencia es código ajeno que tú actualizas, auditas y depura
 Por qué: el código se lee muchas más veces de las que se escribe, y casi siempre con prisa.
 - ✅
   ```
-  activos = []
-  para cada usuario en usuarios:
-      si usuario.activo y no usuario.bloqueado:
-          activos.agregar(usuario)
+  active = []
+  for each user in users:
+      if user.isActive and not user.isBlocked:
+          active.add(user)
   ```
-- ❌ `activos = usuarios |> filtrar(no ∘ (bloqueado ∨ ¬activo))`
+- ❌ `active = users |> filter(not ∘ (isBlocked ∨ ¬isActive))`
 
 ### SIM-05 · PUEDE
 **Borra código muerto sin pedir permiso. Está en el historial de git.**

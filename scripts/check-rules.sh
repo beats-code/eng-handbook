@@ -3,7 +3,8 @@
 #   - cada regla tiene el formato "### PREFIJO-NN · NIVEL" (NIVEL: DEBE, DEBERÍA, PUEDE o RETIRADA);
 #   - el prefijo coincide con el «Prefijo de IDs» del encabezado del documento;
 #   - las reglas de un .local.md llevan L (PR-L01) y usan el prefijo de su documento hermano;
-#   - ningún ID se repite en todo el repo.
+#   - ningún ID se repite en todo el repo;
+#   - el prefijo de ejemplo STK solo aparece en standards/_stack-template/.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -28,6 +29,7 @@ find . -name '*.md' -not -path './.git/*' -print | sed 's|^\./||' | sort | perl 
       push @errors, "$file:$.: $id sin nivel válido (· DEBE, · DEBERÍA, · PUEDE o · RETIRADA)"
         unless $rest =~ /^ · (DEBE|DEBERÍA|PUEDE|RETIRADA)\s*$/;
       my ($p, $l) = $id =~ /^([A-Z]+)-(L?)/;
+      push @errors, "$file:$.: $id usa el prefijo de ejemplo STK; cámbialo por el del stack" if $p eq "STK" && $file !~ m{^standards/_stack-template/};
       if (!defined $prefix) { push @errors, "$file:$.: $id en un documento sin «Prefijo de IDs» en el encabezado" }
       elsif ($p ne $prefix) { push @errors, "$file:$.: $id no usa el prefijo del documento ($prefix)" }
       push @errors, "$file:$.: $id es una regla local y debe llevar L ($p-L01)" if $local && !$l;
