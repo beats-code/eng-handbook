@@ -34,3 +34,9 @@ Por qué: no puedes operar lo que no puedes ver.
 Por qué: un síntoma tapado vuelve, y la próxima vez con menos pistas.
 - ✅ «El timeout venía de una consulta sin índice. Agregué el índice y un test de rendimiento.»
 - ❌ Subir el timeout de 5 s a 60 s y cerrar el ticket.
+
+### QUA-06 · DEBE
+**Si un secreto se filtra, rótalo de inmediato. Borrarlo del historial no basta.**
+Por qué: desde que se publicó hay que asumir que alguien lo copió, y una copia no se borra.
+- ✅ El token aparece en un commit: lo revocas, generas uno nuevo y después limpias el historial.
+- ❌ Hacer force push sin ese commit y seguir usando el mismo token.

@@ -10,7 +10,7 @@
 |---|---|
 | `principles/` | Valores de ingeniería: cómo decidimos cuando no hay regla. |
 | `process/` | Pull requests, code review, releases e incidentes, sobre GitHub. |
-| `standards/` | Naming, errores y logging; plantilla para los estándares de cada stack. |
+| `standards/` | Naming, errores, logging y testing; plantilla para los estándares de cada stack. |
 | `ai/` | Reglas para código asistido por IA y para agentes. |
 | `adr/` | Cómo registrar decisiones de arquitectura. |
 | `templates/` | Lo que trae todo repo de código nuevo; plantilla de scaffold por stack. |
