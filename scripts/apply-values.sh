@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reemplaza cada {{NAME}} por su valor de values.local.env en todos los .md,
+# Reemplaza cada {{NAME}} por su valor de values.local.env en todos los .md y CODEOWNERS,
 # menos en PLACEHOLDERS.md (es el registro). También resuelve las plantillas (rutas con _),
 # para que cada copia nazca con los valores de la empresa. Se puede correr las veces que quieras.
 set -eu
@@ -19,7 +19,7 @@ while IFS= read -r line || [ -n "$line" ]; do
     echo "Sin valor, se omite: $name"
     continue
   fi
-  find . -name '*.md' -not -path './.git/*' -not -path './PLACEHOLDERS.md' -print |
+  find . \( -name '*.md' -o -name CODEOWNERS \) -not -path './.git/*' -not -path './PLACEHOLDERS.md' -print |
     while IFS= read -r file; do
       NAME="$name" VALUE="$value" perl -pi -e 's/\{\{\Q$ENV{NAME}\E\}\}/$ENV{VALUE}/g' "$file"
     done
