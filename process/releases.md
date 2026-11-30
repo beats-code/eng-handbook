@@ -6,9 +6,14 @@
 > **Prefijo de IDs:** `REL`
 
 ### REL-01 · DEBE
-**Despliega solo desde `{{MAIN_BRANCH}}` y a través de CI, nunca desde una máquina local.**
+**Despliega solo a través de CI y siguiendo el camino de release, nunca desde una máquina local.**
 Por qué: lo que sale de un laptop no se puede reproducir ni auditar.
-- ✅ El merge a `{{MAIN_BRANCH}}` dispara el pipeline que construye y despliega.
+
+Camino de release:
+
+{{FILL RELEASE_PATH: por qué ramas pasa un cambio hasta producción, a qué entorno despliega cada una, quién mergea a cada una y cuál es el camino de un hotfix; si no hay etapa de prueba, escribe «merge a la rama principal despliega a producción»; máximo 5 líneas.}}
+
+- ✅ El merge a la rama de prueba despliega a staging; el PR de promoción a `{{MAIN_BRANCH}}` despliega a producción.
 - ❌ «Lo subí directo desde mi máquina porque el pipeline tardaba.»
 
 ### REL-02 · DEBE
@@ -50,3 +55,9 @@ Cuándo no se despliega:
 
 - ✅ Esperas al lunes para un cambio de riesgo.
 - ❌ Un cambio grande el viernes por la tarde.
+
+### REL-07 · DEBE
+**No te saltes etapas del camino de release. Un hotfix sigue su propio camino, el definido en REL-01.**
+Por qué: la etapa de prueba solo protege si todo pasa por ella.
+- ✅ Un arreglo urgente sigue el camino de hotfix y después se lleva a la rama de prueba para no perderlo.
+- ❌ Mergear directo a la rama de producción «porque en staging ya se probó algo parecido».

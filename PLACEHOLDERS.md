@@ -30,7 +30,7 @@ Reglas del registro:
 | `{{HANDBOOK_REPO}}` | Repositorio de GitHub con la copia del handbook de la empresa. | acme/eng-handbook | AGENTS.md, templates/_repo/AGENTS.md, templates/_repo/.github/pull_request_template.md, adr/_example-adoption.md |
 | `{{ENGINEERING_CHANNEL}}` | Canal donde se hacen preguntas de ingeniería. | #ingenieria | README.md |
 | `{{TICKET_TRACKER}}` | Prefijo o nombre del sistema de tickets. | JIRA, LIN | README.md, process/pull-requests.md, templates/_repo/.github/pull_request_template.md |
-| `{{MAIN_BRANCH}}` | Rama de integración desde la que se despliega. | main | process/pull-requests.md, process/releases.md, ai/agent-roles.md, templates/README.md |
+| `{{MAIN_BRANCH}}` | Rama de producción: la última etapa del camino de release. | main | process/pull-requests.md, process/releases.md, templates/README.md |
 | `{{PR_MIN_APPROVALS}}` | Aprobaciones humanas necesarias para mergear; 0 si no hay segundo revisor (PR-07). | 1 | process/pull-requests.md |
 | `{{PR_MAX_LINES}}` | Tamaño máximo recomendado de un PR, en líneas cambiadas. | 400 | process/pull-requests.md |
 | `{{FIRST_REVIEW_SLA}}` | Plazo para la primera respuesta a un PR. | 1 día hábil | process/code-review.md |
@@ -45,6 +45,7 @@ Reglas del registro:
 
 | Nombre | Qué escribir | Ejemplo | Aparece en |
 |---|---|---|---|
+| `{{FILL RELEASE_PATH: …}}` | Por qué ramas pasa un cambio hasta producción, a qué entorno despliega cada una, quién mergea y el camino de un hotfix. Máximo 5 líneas. | «PR a `staging` → despliega a staging. PR de `staging` a `main` (lo mergea el dueño) → producción. Hotfix: PR a `main` y después a `staging`.» | process/releases.md |
 | `{{FILL ROLLBACK_PROCEDURE: …}}` | Pasos para revertir un release, con el comando o botón exacto. Máximo 5 pasos. | «1. En GitHub Actions, abre el workflow `deploy`. 2. Run workflow con el tag anterior…» | process/releases.md |
 | `{{FILL RELEASE_FREEZE: …}}` | Cuándo no se despliega a producción y quién autoriza excepciones. 1 a 3 líneas. | «Viernes desde las 15:00 y fines de semana. Excepciones: el CTO.» | process/releases.md |
 | `{{FILL INCIDENT_PAGING: …}}` | Cómo llamar a la guardia y a quién escalar si no responde. 2 a 3 líneas. | «`/pd trigger` en Slack. Si no responde en 10 min, llama al lead de plataforma.» | process/incidents.md |

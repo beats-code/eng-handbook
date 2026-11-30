@@ -29,7 +29,7 @@ Por qué: la primera hora de alguien nuevo no debería depender de preguntar.
 - ❌ «Pregúntale a Marta cómo se levanta.»
 
 ### TPL-04 · DEBE
-**Configura CI para que corra formato, lint y tests en cada PR, y protege `{{MAIN_BRANCH}}` desde el primer día.**
+**Configura CI para que corra formato, lint y tests en cada PR, y protege `{{MAIN_BRANCH}}` y las ramas del camino de release (REL-01) desde el primer día.**
 Por qué: agregar los checks después obliga a arreglar meses de deuda de una vez.
 - ✅ El primer PR del repo ya pasa por los checks obligatorios.
 - ❌ Activar CI cuando el repo ya tiene 200 commits.
